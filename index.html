@@ -3,122 +3,219 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Verde Gestión</title>
+<title>Verde Gestión PRO 2</title>
+
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.10.0/dist/tabler-icons.min.css">
 
 <style>
-/* ====== ESTILOS (NO CAMBIAR) ====== */
-body{font-family:system-ui;background:#f5f5f5;margin:0}
-#app{max-width:1000px;margin:auto;padding:15px}
-.topbar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.logo{width:35px;height:35px;background:#1D9E75;color:#fff;display:flex;align-items:center;justify-content:center;border-radius:8px}
-.btn-sm{padding:5px 10px;border:1px solid #ccc;border-radius:6px;cursor:pointer}
+:root{
+  --green:#1D9E75; --green-dark:#0F6E56; --green-light:#E1F5EE;
+  --red:#E24B4A; --amber:#EF9F27;
+  --bg:#fff; --bg2:#f5f5f3; --text:#1a1a18; --text2:#6b6b65;
+  --border:rgba(0,0,0,0.12); --radius:10px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui;background:var(--bg);color:var(--text);font-size:14px}
+#app{max-width:950px;margin:auto;padding:16px}
+
+/* TOP */
+.topbar{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.logo{width:34px;height:34px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;border-radius:8px}
+
+/* NAV */
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.nav-btn{padding:6px 10px;border:1px solid var(--border);background:transparent;border-radius:8px;cursor:pointer;font-size:12px}
+.nav-btn.active{background:var(--green);color:#fff}
+
+/* CARDS */
+.card{background:#fff;border:1px solid var(--border);padding:12px;border-radius:var(--radius);margin-bottom:10px}
+.row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
+.row:last-child{border-bottom:none}
+
+/* BUTTONS */
+.btn{padding:6px 10px;border-radius:8px;border:1px solid var(--border);cursor:pointer;font-size:12px}
+.btn-primary{background:var(--green);color:#fff;border:none}
+.btn-danger{background:#ffe5e5;color:#b10000}
+
+/* BADGE */
+.badge{font-size:11px;padding:2px 6px;border-radius:999px}
+.green{background:#e1f5ee;color:#0f6e56}
+.red{background:#ffe5e5;color:#b10000}
+.amber{background:#fff3db;color:#8a5a00}
 </style>
 </head>
 
 <body>
-
 <div id="app">
 
-  <!-- TOPBAR -->
-  <div class="topbar">
-    <div class="logo">🌿</div>
-    <h3 style="margin:0">Verde Gestión</h3>
-
-    <div style="margin-left:auto;display:flex;gap:6px;align-items:center">
-      <button class="btn-sm" onclick="exportarDatos()">⬇ Backup</button>
-
-      <label class="btn-sm" style="cursor:pointer">
-        ⬆ Restaurar
-        <input type="file" accept="application/json" onchange="importarDatos(event)" style="display:none">
-      </label>
-    </div>
+<div class="topbar">
+  <div class="logo">🌿</div>
+  <div>
+    <div><b>Verde Gestión PRO 2</b></div>
+    <small style="color:var(--text2)">Sistema optimizado</small>
   </div>
+</div>
 
-  <p>Tu sistema está activo ✔</p>
+<nav id="nav"></nav>
+<div id="content"></div>
 
 </div>
 
 <script>
-
 /* =========================
-   BASE DE DATOS LOCAL
+   STATE
 ========================= */
+let tab="dashboard";
 
-let clientes = JSON.parse(localStorage.getItem("vg_cli")) || [];
-let pagos = JSON.parse(localStorage.getItem("vg_pag")) || [];
-let trabajos = JSON.parse(localStorage.getItem("vg_trab")) || [];
-let stock = JSON.parse(localStorage.getItem("vg_stock")) || [];
-let proveedores = JSON.parse(localStorage.getItem("vg_prov")) || [];
-let recordatorios = JSON.parse(localStorage.getItem("vg_rec")) || [];
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}}
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v))
 
-/* =========================
-   GUARDAR
-========================= */
-function persist() {
-  localStorage.setItem("vg_cli", JSON.stringify(clientes));
-  localStorage.setItem("vg_pag", JSON.stringify(pagos));
-  localStorage.setItem("vg_trab", JSON.stringify(trabajos));
-  localStorage.setItem("vg_stock", JSON.stringify(stock));
-  localStorage.setItem("vg_prov", JSON.stringify(proveedores));
-  localStorage.setItem("vg_rec", JSON.stringify(recordatorios));
+let clientes=load("vg_cli",[]);
+let pagos=load("vg_pag",[]);
+
+/* seed demo */
+if(clientes.length===0){
+clientes=[
+{id:1,n:"Juan Perez",costo:12000},
+{id:2,n:"Ana Lopez",costo:15000}
+];
+save("vg_cli",clientes);
 }
 
 /* =========================
-   BACKUP EXPORTAR
+   NAV
 ========================= */
-function exportarDatos() {
-  const data = {
-    clientes, pagos, trabajos, stock, proveedores, recordatorios
-  };
+const TABS=[
+{id:"dashboard",t:"Inicio"},
+{id:"clientes",t:"Clientes"},
+{id:"pagos",t:"Pagos"}
+];
 
-  const blob = new Blob([JSON.stringify(data, null, 2)], {
-    type: "application/json"
-  });
+function renderNav(){
+document.getElementById("nav").innerHTML=
+TABS.map(t=>`
+<button class="nav-btn ${tab===t.id?"active":""}" onclick="go('${t.id}')">
+${t.t}
+</button>
+`).join("");
+}
 
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "verde-gestion-backup.json";
-  a.click();
-  URL.revokeObjectURL(url);
+function go(t){tab=t;render()}
+
+/* =========================
+   RENDER
+========================= */
+function render(){
+renderNav();
+const c=document.getElementById("content");
+
+if(tab==="dashboard") c.innerHTML=dashboard();
+if(tab==="clientes") c.innerHTML=clientesView();
+if(tab==="pagos") c.innerHTML=pagosView();
 }
 
 /* =========================
-   IMPORTAR BACKUP
+   DASHBOARD
 ========================= */
-function importarDatos(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-
-  const reader = new FileReader();
-  reader.onload = function(e) {
-    try {
-      const data = JSON.parse(e.target.result);
-
-      clientes = data.clientes || [];
-      pagos = data.pagos || [];
-      trabajos = data.trabajos || [];
-      stock = data.stock || [];
-      proveedores = data.proveedores || [];
-      recordatorios = data.recordatorios || [];
-
-      persist();
-      alert("✔ Datos restaurados correctamente");
-    } catch (err) {
-      alert("❌ Error al importar");
-    }
-  };
-
-  reader.readAsText(file);
+function dashboard(){
+return `
+<div class="card">
+<h3>Resumen</h3>
+<p>Clientes: ${clientes.length}</p>
+<p>Pagos: ${pagos.length}</p>
+</div>
+`;
 }
 
 /* =========================
-   EJEMPLO SIMPLE
+   CLIENTES
 ========================= */
-console.log("Verde Gestión activo ✔");
+function clientesView(){
+
+return `
+<div class="card">
+<h3>Clientes</h3>
+
+${clientes.map(c=>`
+<div class="row">
+<div style="flex:1">${c.n}</div>
+<div>${c.costo}</div>
+<button class="btn btn-danger" onclick="delCli(${c.id})">X</button>
+</div>
+`).join("")}
+
+</div>
+
+<div class="card">
+<h3>Nuevo cliente</h3>
+<input id="n" placeholder="Nombre">
+<input id="c" placeholder="Costo">
+<button class="btn btn-primary" onclick="addCli()">Agregar</button>
+</div>
+`;
+}
+
+function addCli(){
+const n=document.getElementById("n").value;
+const c=Number(document.getElementById("c").value);
+
+if(!n||!c)return;
+
+clientes.push({id:Date.now(),n,costo:c});
+save("vg_cli",clientes);
+render();
+}
+
+function delCli(id){
+clientes=clientes.filter(c=>c.id!==id);
+save("vg_cli",clientes);
+render();
+}
+
+/* =========================
+   PAGOS
+========================= */
+function pagosView(){
+return `
+<div class="card">
+<h3>Pagos</h3>
+
+${pagos.map(p=>`
+<div class="row">
+<div style="flex:1">Cliente ${p.cli}</div>
+<div>${p.monto}</div>
+</div>
+`).join("")}
+</div>
+
+<div class="card">
+<h3>Nuevo pago</h3>
+<input id="pc" placeholder="Cliente ID">
+<input id="pm" placeholder="Monto">
+<button class="btn btn-primary" onclick="addPago()">Agregar</button>
+</div>
+`;
+}
+
+function addPago(){
+const cli=Number(document.getElementById("pc").value);
+const monto=Number(document.getElementById("pm").value);
+
+if(!cli||!monto)return;
+
+pagos.push({id:Date.now(),cli,monto});
+save("vg_pag",pagos);
+render();
+}
+
+/* =========================
+   INIT
+========================= */
+render();
 
 </script>
 
 </body>
+</html>
 </html>
