@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,777 +5,120 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Verde Gestión</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.10.0/dist/tabler-icons.min.css">
+
 <style>
-  :root {
-    --green:#1D9E75; --green-dark:#0F6E56; --green-light:#E1F5EE; --green-text:#085041;
-    --red:#E24B4A; --red-light:#FCEBEB; --red-text:#791F1F;
-    --amber:#EF9F27; --amber-light:#FAEEDA; --amber-text:#633806;
-    --blue-light:#E6F1FB; --blue-text:#0C447C;
-    --bg:#fff; --bg2:#f5f5f3; --bg3:#efefec;
-    --text:#1a1a18; --text2:#6b6b65; --text3:#9b9b94;
-    --border:rgba(0,0,0,0.12); --border2:rgba(0,0,0,0.2);
-    --radius:8px; --radius-lg:12px;
-  }
-  @media(prefers-color-scheme:dark){
-    :root{
-      --bg:#1a1a18; --bg2:#242422; --bg3:#2e2e2b;
-      --text:#f0f0ec; --text2:#a0a09a; --text3:#6b6b65;
-      --border:rgba(255,255,255,0.1); --border2:rgba(255,255,255,0.2);
-      --green-light:#0a3a28; --green-text:#5DCAA5;
-      --red-light:#3a1212; --red-text:#F09595;
-      --amber-light:#3a2a08; --amber-text:#FAC775;
-      --blue-light:#0a1e38; --blue-text:#85B7EB;
-    }
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
-  #app{max-width:900px;margin:0 auto;padding:1.25rem 1rem}
-  .topbar{display:flex;align-items:center;gap:10px;padding-bottom:1rem;margin-bottom:1rem;border-bottom:0.5px solid var(--border)}
-  .logo{width:34px;height:34px;border-radius:var(--radius);background:var(--green);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;flex-shrink:0}
-  .logo-text .t1{font-size:15px;font-weight:600;color:var(--text)}
-  .logo-text .t2{font-size:11px;color:var(--text2)}
-  nav{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:1.25rem}
-  .nav-btn{display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:var(--radius);border:0.5px solid var(--border);background:transparent;color:var(--text2);font-size:12.5px;cursor:pointer;font-family:inherit;position:relative;transition:all 0.12s}
-  .nav-btn:hover{background:var(--bg2);color:var(--text)}
-  .nav-btn.active{background:var(--green);color:#fff;border-color:var(--green)}
-  .badge-dot{position:absolute;top:-4px;right:-4px;width:16px;height:16px;border-radius:50%;font-size:9px;display:flex;align-items:center;justify-content:center;font-weight:600;color:#fff}
-  .section{display:none}.section.active{display:block}
-  .page-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;gap:8px;flex-wrap:wrap}
-  .page-title{font-size:18px;font-weight:500}
-  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.25rem}
-  @media(max-width:600px){.metrics{grid-template-columns:repeat(2,1fr)}}
-  .metric{background:var(--bg2);border-radius:var(--radius);padding:.9rem}
-  .metric .lbl{font-size:11px;color:var(--text2);margin-bottom:5px}
-  .metric .val{font-size:20px;font-weight:500}
-  .card{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1.1rem;margin-bottom:.9rem}
-  .card-title{font-size:13px;font-weight:500;margin-bottom:.9rem;display:flex;align-items:center;gap:7px;color:var(--text)}
-  .row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:0.5px solid var(--border)}
-  .row:last-child{border-bottom:none}
-  .avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:12px;flex-shrink:0}
-  .info{flex:1;min-width:0}
-  .info .name{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .info .sub{font-size:11px;color:var(--text2)}
-  .badge{display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:999px;font-weight:500;white-space:nowrap}
-  .b-green{background:var(--green-light);color:var(--green-text)}
-  .b-red{background:var(--red-light);color:var(--red-text)}
-  .b-amber{background:var(--amber-light);color:var(--amber-text)}
-  .b-blue{background:var(--blue-light);color:var(--blue-text)}
-  .b-gray{background:var(--bg3);color:var(--text2)}
-  .day-pill{font-size:10px;padding:2px 7px;border-radius:999px;background:var(--green-light);color:var(--green-text);font-weight:500;display:inline-block}
-  .btn-add{display:flex;align-items:center;gap:5px;padding:6px 14px;border-radius:var(--radius);border:0.5px solid var(--green);background:var(--green);color:#fff;font-size:12.5px;cursor:pointer;font-family:inherit;white-space:nowrap}
-  .btn-add:hover{background:var(--green-dark)}
-  .btn-sm{padding:4px 9px;border-radius:var(--radius);border:0.5px solid var(--border);background:var(--bg2);color:var(--text2);font-size:11.5px;cursor:pointer;white-space:nowrap;font-family:inherit}
-  .btn-sm:hover{background:var(--bg3)}
-  .btn-danger{border-color:var(--red-text)!important;background:var(--red-light)!important;color:var(--red-text)!important}
-  .stock-bar-wrap{flex:1;height:5px;background:var(--bg3);border-radius:999px;overflow:hidden;min-width:60px}
-  .stock-bar{height:100%;border-radius:999px;transition:width 0.3s}
-  .week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:1.1rem}
-  @media(max-width:600px){.week-grid{grid-template-columns:repeat(4,1fr)}}
-  .day-col{background:var(--bg2);border-radius:var(--radius);padding:7px 5px;min-height:90px;border:0.5px solid var(--border)}
-  .day-col.today{background:var(--green-light);border-color:var(--green)}
-  .day-header{font-size:10px;font-weight:500;text-align:center;color:var(--text2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.3px}
-  .day-col.today .day-header{color:var(--green-dark)}
-  .day-chip{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius);padding:4px 5px;margin-bottom:3px;font-size:10px}
-  .day-chip .dc-name{font-weight:500;color:var(--text)}
-  .day-chip .dc-price{color:var(--green-dark);font-size:9px}
-  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:500;align-items:center;justify-content:center;padding:12px}
-  .modal-overlay.open{display:flex}
-  .modal{background:var(--bg);border-radius:var(--radius-lg);padding:1.4rem;width:430px;max-width:100%;border:0.5px solid var(--border);max-height:90vh;overflow-y:auto}
-  .modal-title{font-size:15px;font-weight:500;display:flex;justify-content:space-between;align-items:center;margin-bottom:1.1rem}
-  .modal-footer{display:flex;gap:7px;justify-content:flex-end;margin-top:1.1rem}
-  .fg{display:flex;flex-direction:column;gap:4px;margin-bottom:11px}
-  .fg label{font-size:11px;color:var(--text2)}
-  .fg input,.fg select,.fg textarea{font-size:12.5px;font-family:inherit;padding:7px 10px;border:0.5px solid var(--border);border-radius:var(--radius);background:var(--bg);color:var(--text);width:100%}
-  .fg textarea{resize:vertical;min-height:70px}
-  .row-form{display:flex;gap:10px}
-  .row-form .fg{flex:1}
-  .tabs-row{display:flex;gap:3px;margin-bottom:.9rem;flex-wrap:wrap}
-  .tab{padding:5px 12px;border-radius:var(--radius);border:0.5px solid var(--border);background:transparent;color:var(--text2);font-size:12px;cursor:pointer;font-family:inherit}
-  .tab.active{background:var(--bg2);color:var(--text);border-color:var(--border2)}
-  .alert-bar{display:flex;align-items:center;gap:8px;padding:9px 13px;background:var(--amber-light);border:0.5px solid var(--amber);border-radius:var(--radius);margin-bottom:.9rem;font-size:12.5px;color:var(--amber-text)}
-  .input-search{padding:6px 10px;border-radius:var(--radius);border:0.5px solid var(--border);background:var(--bg);color:var(--text);font-size:12.5px;font-family:inherit;width:180px}
-  .work-item{padding:9px 0;border-bottom:0.5px solid var(--border)}
-  .work-item:last-child{border-bottom:none}
-  .dias-wrap{display:flex;gap:5px;flex-wrap:wrap}
-  .dia-btn{padding:3px 9px;border-radius:999px;border:0.5px solid var(--border);background:transparent;color:var(--text2);font-size:11px;cursor:pointer;font-family:inherit}
-  .dia-btn.sel{background:var(--green);color:#fff;border-color:var(--green)}
-  .auto-btn{font-size:11.5px;color:var(--green-dark);background:none;border:none;cursor:pointer;margin-top:-5px;margin-bottom:8px;font-family:inherit;text-align:left}
-  .template-card{background:var(--bg2);border-radius:var(--radius);padding:9px 11px;margin-bottom:7px;font-size:12.5px}
-  .template-lbl{font-size:10.5px;font-weight:500;color:var(--text2);margin-bottom:3px}
-  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:.9rem}
+/* ====== ESTILOS (NO CAMBIAR) ====== */
+body{font-family:system-ui;background:#f5f5f5;margin:0}
+#app{max-width:1000px;margin:auto;padding:15px}
+.topbar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.logo{width:35px;height:35px;background:#1D9E75;color:#fff;display:flex;align-items:center;justify-content:center;border-radius:8px}
+.btn-sm{padding:5px 10px;border:1px solid #ccc;border-radius:6px;cursor:pointer}
 </style>
 </head>
+
 <body>
+
 <div id="app">
+
+  <!-- TOPBAR -->
   <div class="topbar">
-    <div class="logo"><i class="ti ti-leaf"></i></div>
-    <div class="logo-text"><div class="t1">Verde Gestión</div><div class="t2">Paisajismo y mantenimiento</div></div>
-  </div>
-  <nav id="nav"></nav>
-  <div id="content"></div>
-</div>
+    <div class="logo">🌿</div>
+    <h3 style="margin:0">Verde Gestión</h3>
 
-<!-- MODALES -->
-<div id="modal-cliente" class="modal-overlay">
-  <div class="modal">
-    <div class="modal-title">Cliente <button onclick="closeModal('modal-cliente')" style="background:none;border:none;cursor:pointer;color:var(--text2);font-size:18px"><i class="ti ti-x"></i></button></div>
-    <div class="fg"><label>Nombre completo</label><input id="fc-nombre" placeholder="Nombre"></div>
-    <div class="row-form">
-      <div class="fg"><label>Teléfono</label><input id="fc-tel" placeholder="(297) 000-0000"></div>
-      <div class="fg"><label>Costo por visita ($)</label><input id="fc-costo" type="number" placeholder="0"></div>
-    </div>
-    <div class="fg"><label>Dirección</label><input id="fc-dir" placeholder="Calle y número"></div>
-    <div class="fg"><label>Días de visita</label><div class="dias-wrap" id="fc-dias"></div></div>
-    <div class="fg"><label>Notas</label><input id="fc-notas" placeholder="Indicaciones especiales..."></div>
-    <div class="modal-footer"><button class="btn-sm" onclick="closeModal('modal-cliente')">Cancelar</button><button class="btn-add" onclick="guardarCliente()"><i class="ti ti-check"></i> Guardar</button></div>
-  </div>
-</div>
+    <div style="margin-left:auto;display:flex;gap:6px;align-items:center">
+      <button class="btn-sm" onclick="exportarDatos()">⬇ Backup</button>
 
-<div id="modal-pago" class="modal-overlay">
-  <div class="modal">
-    <div class="modal-title">Registrar pago <button onclick="closeModal('modal-pago')" style="background:none;border:none;cursor:pointer;color:var(--text2);font-size:18px"><i class="ti ti-x"></i></button></div>
-    <div class="row-form">
-      <div class="fg"><label>Cliente</label><select id="fp-cliente"></select></div>
-      <div class="fg"><label>Monto ($)</label><input id="fp-monto" type="number" placeholder="0"></div>
+      <label class="btn-sm" style="cursor:pointer">
+        ⬆ Restaurar
+        <input type="file" accept="application/json" onchange="importarDatos(event)" style="display:none">
+      </label>
     </div>
-    <div class="row-form">
-      <div class="fg"><label>Fecha</label><input id="fp-fecha" type="date"></div>
-      <div class="fg"><label>Método</label><select id="fp-metodo"><option>Efectivo</option><option>Transferencia</option><option>Débito</option><option>Otro</option></select></div>
-    </div>
-    <div class="row-form">
-      <div class="fg"><label>Estado</label><select id="fp-estado"><option value="pagado">Pagado</option><option value="pendiente">Pendiente</option><option value="vencido">Vencido</option></select></div>
-      <div class="fg"><label>Concepto</label><input id="fp-concepto" placeholder="Servicio del..."></div>
-    </div>
-    <div class="modal-footer"><button class="btn-sm" onclick="closeModal('modal-pago')">Cancelar</button><button class="btn-add" onclick="guardarPago()"><i class="ti ti-check"></i> Guardar</button></div>
   </div>
-</div>
 
-<div id="modal-trabajo" class="modal-overlay">
-  <div class="modal">
-    <div class="modal-title">Registrar trabajo <button onclick="closeModal('modal-trabajo')" style="background:none;border:none;cursor:pointer;color:var(--text2);font-size:18px"><i class="ti ti-x"></i></button></div>
-    <div class="row-form">
-      <div class="fg"><label>Cliente</label><select id="ft-cliente"></select></div>
-      <div class="fg"><label>Fecha</label><input id="ft-fecha" type="date"></div>
-    </div>
-    <div class="fg"><label>Descripción</label><input id="ft-desc" placeholder="Poda, riego, fertilización..."></div>
-    <div class="row-form">
-      <div class="fg"><label>Duración (hs)</label><input id="ft-dur" type="number" placeholder="0"></div>
-      <div class="fg"><label>Estado</label><select id="ft-estado"><option value="completado">Completado</option><option value="en_proceso">En proceso</option><option value="presupuestado">Presupuestado</option></select></div>
-    </div>
-    <div class="fg"><label>Materiales utilizados</label><input id="ft-mat" placeholder="Fertilizante 2kg, herbicida 0.5L..."></div>
-    <div class="modal-footer"><button class="btn-sm" onclick="closeModal('modal-trabajo')">Cancelar</button><button class="btn-add" onclick="guardarTrabajo()"><i class="ti ti-check"></i> Guardar</button></div>
-  </div>
-</div>
+  <p>Tu sistema está activo ✔</p>
 
-<div id="modal-stock" class="modal-overlay">
-  <div class="modal">
-    <div class="modal-title">Producto <button onclick="closeModal('modal-stock')" style="background:none;border:none;cursor:pointer;color:var(--text2);font-size:18px"><i class="ti ti-x"></i></button></div>
-    <div class="fg"><label>Nombre del producto</label><input id="fs-nombre" placeholder="Nombre"></div>
-    <div class="row-form">
-      <div class="fg"><label>Cantidad actual</label><input id="fs-cant" type="number" placeholder="0"></div>
-      <div class="fg"><label>Stock mínimo (alerta)</label><input id="fs-min" type="number" placeholder="0"></div>
-    </div>
-    <div class="row-form">
-      <div class="fg"><label>Unidad</label><select id="fs-unidad"><option>kg</option><option>litros</option><option>unidades</option><option>metros</option><option>bolsas</option></select></div>
-      <div class="fg"><label>Precio unitario ($)</label><input id="fs-precio" type="number" placeholder="0"></div>
-    </div>
-    <div class="fg"><label>Proveedor</label><select id="fs-prov"></select></div>
-    <div class="modal-footer"><button class="btn-sm" onclick="closeModal('modal-stock')">Cancelar</button><button class="btn-add" onclick="guardarStock()"><i class="ti ti-check"></i> Guardar</button></div>
-  </div>
-</div>
-
-<div id="modal-proveedor" class="modal-overlay">
-  <div class="modal">
-    <div class="modal-title">Proveedor <button onclick="closeModal('modal-proveedor')" style="background:none;border:none;cursor:pointer;color:var(--text2);font-size:18px"><i class="ti ti-x"></i></button></div>
-    <div class="fg"><label>Nombre</label><input id="fpr-nombre" placeholder="Nombre del proveedor"></div>
-    <div class="row-form">
-      <div class="fg"><label>Teléfono</label><input id="fpr-tel" placeholder="(297) 000-0000"></div>
-      <div class="fg"><label>Email</label><input id="fpr-email" placeholder="email@prov.com"></div>
-    </div>
-    <div class="fg"><label>Categoría</label><input id="fpr-cat" placeholder="Insumos, herramientas..."></div>
-    <div class="modal-footer"><button class="btn-sm" onclick="closeModal('modal-proveedor')">Cancelar</button><button class="btn-add" onclick="guardarProveedor()"><i class="ti ti-check"></i> Guardar</button></div>
-  </div>
-</div>
-
-<div id="modal-recordatorio" class="modal-overlay">
-  <div class="modal">
-    <div class="modal-title">Recordatorio <button onclick="closeModal('modal-recordatorio')" style="background:none;border:none;cursor:pointer;color:var(--text2);font-size:18px"><i class="ti ti-x"></i></button></div>
-    <div class="row-form">
-      <div class="fg"><label>Tipo</label><select id="fr-tipo"><option value="visita">Visita</option><option value="pago">Pago</option><option value="stock">Stock</option><option value="otro">Otro</option></select></div>
-      <div class="fg"><label>Cliente</label><select id="fr-cliente"></select></div>
-    </div>
-    <div class="fg"><label>Mensaje</label><textarea id="fr-texto" placeholder="Escribí el mensaje..."></textarea></div>
-    <button class="auto-btn" onclick="autoTextoRecordatorio()">✨ Generar texto automático</button>
-    <div class="row-form">
-      <div class="fg"><label>Fecha</label><input id="fr-fecha" type="date"></div>
-      <div class="fg"><label>Hora</label><input id="fr-hora" type="time"></div>
-    </div>
-    <div class="row-form">
-      <div class="fg"><label>Canal</label><select id="fr-canal"><option>WhatsApp</option><option>SMS</option><option>Llamada</option><option>Email</option></select></div>
-      <div class="fg"><label>Estado</label><select id="fr-estado"><option value="pendiente">Pendiente</option><option value="enviado">Enviado</option><option value="activo">Activo</option></select></div>
-    </div>
-    <div class="modal-footer"><button class="btn-sm" onclick="closeModal('modal-recordatorio')">Cancelar</button><button class="btn-add" onclick="guardarRecordatorio()"><i class="ti ti-check"></i> Guardar</button></div>
-  </div>
 </div>
 
 <script>
-// ─── DATA ───────────────────────────────────────────────────────────
-const DIAS=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
-const AV_COLORS=[["#E1F5EE","#085041"],["#E6F1FB","#0C447C"],["#FAEEDA","#633806"],["#FAECE7","#712B13"],["#EAF3DE","#27500A"],["#FBEAF0","#4B1528"]];
 
-function ld(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch{return def;}}
-function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch{}}
+/* =========================
+   BASE DE DATOS LOCAL
+========================= */
 
-let clientes=ld("vg2_cli",[
-  {id:1,nombre:"María González",telefono:"(297) 444-1234",direccion:"Av. Colón 1240",dias:["Lun","Jue"],costo:14000,notas:"Jardín con rosales",activo:true},
-  {id:2,nombre:"Roberto Pérez",telefono:"(297) 555-6789",direccion:"Ruta 3 km 4",dias:["Mar"],costo:32000,notas:"Parque corporativo",activo:true},
-  {id:3,nombre:"Ana López",telefono:"(297) 333-9012",direccion:"Sarmiento 456",dias:["Mié","Vie"],costo:12500,notas:"Jardín chico",activo:true},
-  {id:4,nombre:"Juan Martínez",telefono:"(297) 222-3456",direccion:"Belgrano 789",dias:["Vie"],costo:18500,notas:"Tiene perro",activo:true},
-  {id:5,nombre:"Sofía Castro",telefono:"(297) 111-7890",direccion:"Las Heras 321",dias:["Lun"],costo:24000,notas:"Tarde preferentemente",activo:true},
-]);
-let pagos=ld("vg2_pag",[
-  {id:1,clienteId:4,monto:18500,fecha:"2025-05-10",estado:"vencido",metodo:"Efectivo",concepto:"Servicio 10/05"},
-  {id:2,clienteId:5,monto:24000,fecha:"2025-05-12",estado:"vencido",metodo:"Transferencia",concepto:"Servicio 12/05"},
-  {id:3,clienteId:1,monto:14000,fecha:"2025-05-15",estado:"pagado",metodo:"Transferencia",concepto:"Servicio 15/05"},
-  {id:4,clienteId:3,monto:12500,fecha:"2025-05-14",estado:"pagado",metodo:"Efectivo",concepto:"Servicio 14/05"},
-  {id:5,clienteId:2,monto:32000,fecha:"2025-05-16",estado:"pendiente",metodo:"Transferencia",concepto:"Servicio 16/05"},
-]);
-let trabajos=ld("vg2_trab",[
-  {id:1,clienteId:1,fecha:"2025-05-15",descripcion:"Poda de árboles + rastrillado",duracion:2,estado:"completado",materiales:"Tijeras de poda, rastrillo, bolsas x3"},
-  {id:2,clienteId:2,fecha:"2025-05-16",descripcion:"Instalación de riego por goteo",duracion:4,estado:"en_proceso",materiales:"Manguera, goteros x20, cinta 5m"},
-  {id:3,clienteId:3,fecha:"2025-05-14",descripcion:"Mantenimiento general de césped",duracion:1.5,estado:"completado",materiales:"Fertilizante 2kg, herbicida 0.5L"},
-  {id:4,clienteId:5,fecha:"2025-05-26",descripcion:"Diseño y plantación de cantero",duracion:3,estado:"presupuestado",materiales:"Tierra negra 40kg, plantas x12"},
-]);
-let stock=ld("vg2_stk",[
-  {id:1,nombre:"Tierra negra",cantidad:5,minimo:20,unidad:"kg",proveedorId:1,precio:350},
-  {id:2,nombre:"Fertilizante NPK",cantidad:3,minimo:8,unidad:"kg",proveedorId:1,precio:1200},
-  {id:3,nombre:"Herbicida",cantidad:3.5,minimo:2,unidad:"litros",proveedorId:2,precio:2400},
-  {id:4,nombre:"Bolsas residuos",cantidad:8,minimo:20,unidad:"unidades",proveedorId:3,precio:150},
-  {id:5,nombre:"Sustrato universal",cantidad:20,minimo:10,unidad:"kg",proveedorId:1,precio:420},
-  {id:6,nombre:"Cinta de riego",cantidad:8,minimo:10,unidad:"metros",proveedorId:4,precio:890},
-]);
-let proveedores=ld("vg2_prov",[
-  {id:1,nombre:"Agro Sur",telefono:"(297) 400-1111",email:"ventas@agrosur.com",categoria:"Insumos generales"},
-  {id:2,nombre:"FitoPatagonia",telefono:"(297) 400-2222",email:"info@fitopatag.com",categoria:"Fitosanitarios"},
-  {id:3,nombre:"Distribuidora Sur",telefono:"(297) 400-3333",email:"dist@sur.com",categoria:"Materiales"},
-  {id:4,nombre:"Riegopat",telefono:"(297) 400-4444",email:"riego@pat.com",categoria:"Sistemas de riego"},
-]);
-let recordatorios=ld("vg2_rec",[
-  {id:1,tipo:"visita",clienteId:1,texto:"Hola María, te recuerdo que mañana pasamos a tu jardín. 🌿",fecha:"2025-05-19",hora:"08:00",canal:"WhatsApp",estado:"enviado"},
-  {id:2,tipo:"visita",clienteId:2,texto:"Hola Roberto, mañana martes pasamos al parque a las 14:00.",fecha:"2025-05-20",hora:"08:00",canal:"WhatsApp",estado:"pendiente"},
-  {id:3,tipo:"pago",clienteId:4,texto:"Hola Juan, te recordamos el pago pendiente de $18.500. ¡Gracias!",fecha:"2025-05-17",hora:"10:00",canal:"WhatsApp",estado:"sin_respuesta"},
-]);
+let clientes = JSON.parse(localStorage.getItem("vg_cli")) || [];
+let pagos = JSON.parse(localStorage.getItem("vg_pag")) || [];
+let trabajos = JSON.parse(localStorage.getItem("vg_trab")) || [];
+let stock = JSON.parse(localStorage.getItem("vg_stock")) || [];
+let proveedores = JSON.parse(localStorage.getItem("vg_prov")) || [];
+let recordatorios = JSON.parse(localStorage.getItem("vg_rec")) || [];
 
-function persist(){sv("vg2_cli",clientes);sv("vg2_pag",pagos);sv("vg2_trab",trabajos);sv("vg2_stk",stock);sv("vg2_prov",proveedores);sv("vg2_rec",recordatorios);}
-function nextId(arr){return arr.length?Math.max(...arr.map(x=>x.id))+1:1;}
-function fmtP(n){return "$"+Number(n).toLocaleString("es-AR");}
-function fmtF(d){if(!d)return"";return new Date(d+"T12:00:00").toLocaleDateString("es-AR",{day:"2-digit",month:"2-digit",year:"numeric"});}
-function ini(n){return n.split(" ").map(w=>w[0]).slice(0,2).join("").toUpperCase();}
-function avColor(id){return AV_COLORS[(id-1)%AV_COLORS.length];}
-function av(nombre,id,size=34){const[bg,fg]=avColor(id||1);return`<div class="avatar" style="width:${size}px;height:${size}px;background:${bg};color:${fg};font-size:${Math.round(size*.35)}px">${ini(nombre)}</div>`;}
-function badge(txt,cls){return`<span class="badge b-${cls}">${txt}</span>`;}
-function clienteNombre(id){const c=clientes.find(x=>x.id===id);return c?c.nombre:"?";}
-
-// ─── CURRENT TAB ────────────────────────────────────────────────────
-let curTab="dashboard";
-let editClienteId=null;
-let editStockId=null;
-let filtroStockTab="inventario";
-let filtroPagos="todos";
-let filtroTrabajo="todos";
-let diasSeleccionados=[];
-let semaOffset=0;
-
-// ─── NAV ────────────────────────────────────────────────────────────
-const TABS=[
-  {id:"dashboard",label:"Inicio",icon:"layout-dashboard"},
-  {id:"clientes",label:"Clientes",icon:"users"},
-  {id:"agenda",label:"Agenda",icon:"calendar-week"},
-  {id:"pagos",label:"Pagos",icon:"coin"},
-  {id:"trabajos",label:"Trabajos",icon:"clipboard-list"},
-  {id:"stock",label:"Stock",icon:"package"},
-  {id:"recordatorios",label:"Recordatorios",icon:"bell"},
-];
-
-function renderNav(){
-  const pend=pagos.filter(p=>p.estado==="pendiente"||p.estado==="vencido").length;
-  const bajo=stock.filter(s=>s.cantidad<=s.minimo).length;
-  document.getElementById("nav").innerHTML=TABS.map(t=>{
-    let dot="";
-    if(t.id==="pagos"&&pend>0)dot=`<span class="badge-dot" style="background:var(--red)">${pend}</span>`;
-    if(t.id==="stock"&&bajo>0)dot=`<span class="badge-dot" style="background:var(--amber)">${bajo}</span>`;
-    return`<button class="nav-btn${curTab===t.id?" active":""}" onclick="goTab('${t.id}')"><i class="ti ti-${t.icon}"></i>${t.label}${dot}</button>`;
-  }).join("");
+/* =========================
+   GUARDAR
+========================= */
+function persist() {
+  localStorage.setItem("vg_cli", JSON.stringify(clientes));
+  localStorage.setItem("vg_pag", JSON.stringify(pagos));
+  localStorage.setItem("vg_trab", JSON.stringify(trabajos));
+  localStorage.setItem("vg_stock", JSON.stringify(stock));
+  localStorage.setItem("vg_prov", JSON.stringify(proveedores));
+  localStorage.setItem("vg_rec", JSON.stringify(recordatorios));
 }
 
-function goTab(id){curTab=id;renderNav();renderContent();}
-function render(){renderNav();renderContent();}
+/* =========================
+   BACKUP EXPORTAR
+========================= */
+function exportarDatos() {
+  const data = {
+    clientes, pagos, trabajos, stock, proveedores, recordatorios
+  };
 
-// ─── RENDER ROUTER ──────────────────────────────────────────────────
-function renderContent(){
-  const el=document.getElementById("content");
-  if(curTab==="dashboard")el.innerHTML=renderDashboard();
-  else if(curTab==="clientes")el.innerHTML=renderClientes();
-  else if(curTab==="agenda")el.innerHTML=renderAgenda();
-  else if(curTab==="pagos")el.innerHTML=renderPagos();
-  else if(curTab==="trabajos")el.innerHTML=renderTrabajos();
-  else if(curTab==="stock")el.innerHTML=renderStock();
-  else if(curTab==="recordatorios")el.innerHTML=renderRecordatorios();
-}
-
-// ─── DASHBOARD ──────────────────────────────────────────────────────
-function renderDashboard(){
-  const dayIdx=new Date().getDay()===0?6:new Date().getDay()-1;
-  const dName=DIAS[dayIdx];
-  const visHoy=clientes.filter(c=>c.activo&&c.dias.includes(dName));
-  const cobrado=pagos.filter(p=>p.estado==="pagado").reduce((a,b)=>a+b.monto,0);
-  const pend=pagos.filter(p=>p.estado==="pendiente"||p.estado==="vencido");
-  const pendMonto=pend.reduce((a,b)=>a+b.monto,0);
-  const bajo=stock.filter(s=>s.cantidad<=s.minimo);
-  const hoyStr=new Date().toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long"});
-
-  const visRows=visHoy.length?visHoy.map(c=>`
-    <div class="row">
-      ${av(c.nombre,c.id)}
-      <div class="info"><div class="name">${c.nombre}</div><div class="sub">${c.direccion}</div></div>
-      ${badge(fmtP(c.costo),"green")}
-    </div>`).join(""):
-    `<div style="font-size:12px;color:var(--text2)">No hay visitas programadas para hoy.</div>`;
-
-  const stockRows=bajo.length?bajo.map(s=>{
-    const pct=Math.min(100,Math.round(s.cantidad/(s.minimo*3||1)*100));
-    const col=pct<20?"var(--red)":"var(--amber)";
-    return`<div class="row" style="gap:7px">
-      <div style="font-size:12px;font-weight:500;width:105px;flex-shrink:0">${s.nombre}</div>
-      <div class="stock-bar-wrap"><div class="stock-bar" style="width:${pct}%;background:${col}"></div></div>
-      ${badge(s.cantidad+" "+s.unidad,pct<20?"red":"amber")}
-    </div>`;}).join(""):
-    `<div style="font-size:12px;color:var(--text2)">Todo el stock está en nivel correcto ✓</div>`;
-
-  const pendRows=pend.length?pend.map(p=>`
-    <div class="row">
-      ${av(clienteNombre(p.clienteId),p.clienteId)}
-      <div class="info"><div class="name">${clienteNombre(p.clienteId)}</div><div class="sub">${p.concepto} · ${fmtF(p.fecha)}</div></div>
-      ${badge(p.estado==="vencido"?"Vencido":"Pendiente",p.estado==="vencido"?"red":"amber")}
-      <div style="font-size:13px;font-weight:500;color:${p.estado==="vencido"?"var(--red-text)":"var(--amber-text)"}">${fmtP(p.monto)}</div>
-    </div>`).join(""):
-    `<div style="font-size:12px;color:var(--text2)">No hay pagos pendientes ✓</div>`;
-
-  return`
-    <div style="margin-bottom:1.25rem">
-      <div style="font-size:20px;font-weight:500">Buenos días 🌿</div>
-      <div style="font-size:12px;color:var(--text2);margin-top:2px;text-transform:capitalize">${hoyStr}</div>
-    </div>
-    <div class="metrics">
-      <div class="metric"><div class="lbl">Clientes activos</div><div class="val">${clientes.filter(c=>c.activo).length}</div></div>
-      <div class="metric"><div class="lbl">Visitas hoy</div><div class="val">${visHoy.length}</div></div>
-      <div class="metric"><div class="lbl">Cobrado este mes</div><div class="val" style="color:var(--green-dark)">${fmtP(cobrado)}</div></div>
-      <div class="metric"><div class="lbl">Pagos pendientes</div><div class="val" style="color:var(--red-text)">${fmtP(pendMonto)}</div></div>
-    </div>
-    <div class="two-col">
-      <div class="card"><div class="card-title"><i class="ti ti-calendar-event"></i> Visitas de hoy — ${dName}</div>${visRows}</div>
-      <div class="card"><div class="card-title"><i class="ti ti-alert-triangle"></i> Stock bajo (${bajo.length})</div>${stockRows}${bajo.length?`<div style="margin-top:10px"><button class="btn-sm" onclick="goTab('stock')">Ver inventario →</button></div>`:""}</div>
-    </div>
-    <div class="card"><div class="card-title"><i class="ti ti-coin"></i> Pagos pendientes / vencidos</div>${pendRows}</div>`;
-}
-
-// ─── CLIENTES ───────────────────────────────────────────────────────
-function renderClientes(){
-  const rows=clientes.map((c,i)=>{
-    const ep=pagos.some(p=>p.clienteId===c.id&&p.estado==="vencido")?"vencido":pagos.some(p=>p.clienteId===c.id&&p.estado==="pendiente")?"pendiente":"al_dia";
-    const epBadge=ep==="vencido"?badge("Vencido","red"):ep==="pendiente"?badge("Pendiente","amber"):badge("Al día","green");
-    return`<div class="row" style="${i===clientes.length-1?"border-bottom:none":""}">
-      ${av(c.nombre,c.id)}
-      <div class="info"><div class="name">${c.nombre}</div><div class="sub">${c.direccion} · ${c.telefono}</div></div>
-      <div style="display:flex;gap:3px;flex-wrap:wrap">${c.dias.map(d=>`<span class="day-pill">${d}</span>`).join("")}</div>
-      <div style="font-size:12px;font-weight:500;color:var(--green-dark)">${fmtP(c.costo)}/vis</div>
-      ${epBadge}
-      <button class="btn-sm" onclick="abrirEditCliente(${c.id})">Editar</button>
-      <button class="btn-sm${c.activo?" btn-danger":""}" onclick="toggleCliente(${c.id})">${c.activo?"Desactivar":"Activar"}</button>
-    </div>`;}).join("");
-  return`
-    <div class="page-header">
-      <div class="page-title">Clientes (${clientes.filter(c=>c.activo).length})</div>
-      <div style="display:flex;gap:7px"><input class="input-search" placeholder="Buscar..." oninput="buscarCliente(this.value)"><button class="btn-add" onclick="abrirNuevoCliente()"><i class="ti ti-plus"></i> Nuevo cliente</button></div>
-    </div>
-    <div class="card" id="lista-clientes">${rows||'<div style="font-size:12px;color:var(--text2)">No hay clientes.</div>'}</div>`;
-}
-
-function buscarCliente(q){
-  const lower=q.toLowerCase();
-  document.querySelectorAll('#lista-clientes .row').forEach((r,i)=>{
-    const name=clientes[i]?.nombre?.toLowerCase()||"";
-    r.style.display=name.includes(lower)?"":"none";
+  const blob = new Blob([JSON.stringify(data, null, 2)], {
+    type: "application/json"
   });
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "verde-gestion-backup.json";
+  a.click();
+  URL.revokeObjectURL(url);
 }
 
-function abrirNuevoCliente(){
-  editClienteId=null;diasSeleccionados=[];
-  ["fc-nombre","fc-tel","fc-costo","fc-dir","fc-notas"].forEach(id=>{document.getElementById(id).value="";});
-  renderDiasBtns();
-  openModal("modal-cliente");
+/* =========================
+   IMPORTAR BACKUP
+========================= */
+function importarDatos(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+
+      clientes = data.clientes || [];
+      pagos = data.pagos || [];
+      trabajos = data.trabajos || [];
+      stock = data.stock || [];
+      proveedores = data.proveedores || [];
+      recordatorios = data.recordatorios || [];
+
+      persist();
+      alert("✔ Datos restaurados correctamente");
+    } catch (err) {
+      alert("❌ Error al importar");
+    }
+  };
+
+  reader.readAsText(file);
 }
 
-function abrirEditCliente(id){
-  const c=clientes.find(x=>x.id===id);if(!c)return;
-  editClienteId=id;diasSeleccionados=[...c.dias];
-  document.getElementById("fc-nombre").value=c.nombre;
-  document.getElementById("fc-tel").value=c.telefono;
-  document.getElementById("fc-costo").value=c.costo;
-  document.getElementById("fc-dir").value=c.direccion;
-  document.getElementById("fc-notas").value=c.notas;
-  renderDiasBtns();
-  openModal("modal-cliente");
-}
+/* =========================
+   EJEMPLO SIMPLE
+========================= */
+console.log("Verde Gestión activo ✔");
 
-function renderDiasBtns(){
-  document.getElementById("fc-dias").innerHTML=DIAS.map(d=>`<button class="dia-btn${diasSeleccionados.includes(d)?" sel":""}" onclick="toggleDia('${d}')">${d}</button>`).join("");
-}
-function toggleDia(d){
-  if(diasSeleccionados.includes(d))diasSeleccionados=diasSeleccionados.filter(x=>x!==d);
-  else diasSeleccionados.push(d);
-  renderDiasBtns();
-}
-
-function guardarCliente(){
-  const nombre=document.getElementById("fc-nombre").value.trim();if(!nombre)return;
-  const obj={nombre,telefono:document.getElementById("fc-tel").value,costo:Number(document.getElementById("fc-costo").value)||0,direccion:document.getElementById("fc-dir").value,notas:document.getElementById("fc-notas").value,dias:[...diasSeleccionados],activo:true};
-  if(editClienteId){clientes=clientes.map(c=>c.id===editClienteId?{...obj,id:editClienteId}:c);}
-  else{clientes.push({...obj,id:nextId(clientes)});}
-  persist();closeModal("modal-cliente");render();
-}
-
-function toggleCliente(id){clientes=clientes.map(c=>c.id===id?{...c,activo:!c.activo}:c);persist();renderContent();}
-
-// ─── AGENDA ─────────────────────────────────────────────────────────
-function renderAgenda(){
-  const hoyIdx=new Date().getDay()===0?6:new Date().getDay()-1;
-  const lunes=new Date();lunes.setDate(lunes.getDate()-(lunes.getDay()===0?6:lunes.getDay()-1)+semaOffset*7);
-  const dias=DIAS.map((_,i)=>{const d=new Date(lunes);d.setDate(lunes.getDate()+i);return{nombre:DIAS[i],fecha:d};});
-  const ini1=dias[0].fecha.toLocaleDateString("es-AR",{day:"numeric",month:"short"});
-  const fin=dias[6].fecha.toLocaleDateString("es-AR",{day:"numeric",month:"short"});
-  const weeklabel=`${ini1} al ${fin}`;
-
-  const cols=dias.map((d,i)=>{
-    const esHoy=semaOffset===0&&i===hoyIdx;
-    const cs=clientes.filter(c=>c.activo&&c.dias.includes(d.nombre));
-    const chips=cs.map(c=>`<div class="day-chip"><div class="dc-name">${c.nombre.split(" ")[0]} ${c.nombre.split(" ")[1]?.[0]||""}.</div><div class="dc-price">${fmtP(c.costo)}</div></div>`).join("");
-    return`<div class="day-col${esHoy?" today":""}"><div class="day-header">${d.nombre} ${d.fecha.getDate()}</div>${chips||"<div style='font-size:9px;color:var(--text3);text-align:center;padding-top:8px'>—</div>"}</div>`;
-  }).join("");
-
-  const visHoy=clientes.filter(c=>c.activo&&c.dias.includes(DIAS[hoyIdx]));
-  const hoyRows=visHoy.length?visHoy.map(c=>`
-    <div class="row">
-      ${av(c.nombre,c.id)}
-      <div class="info"><div class="name">${c.nombre}</div><div class="sub">${c.direccion}</div></div>
-      <button class="btn-sm" onclick="abrirTrabajoPara(${c.id})">Registrar <i class="ti ti-check"></i></button>
-    </div>`).join(""):
-    `<div style="font-size:12px;color:var(--text2)">No hay visitas hoy.</div>`;
-
-  return`
-    <div class="page-header">
-      <div class="page-title">Agenda semanal</div>
-      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-        <button class="btn-sm" onclick="semana(-1)"><i class="ti ti-chevron-left"></i></button>
-        <span style="font-size:12px;color:var(--text2)">${weeklabel}</span>
-        <button class="btn-sm" onclick="semana(1)"><i class="ti ti-chevron-right"></i></button>
-        <button class="btn-sm" onclick="semana(0,'reset')">Hoy</button>
-        <button class="btn-add" onclick="abrirTrabajoPara(0)"><i class="ti ti-plus"></i> Registrar trabajo</button>
-      </div>
-    </div>
-    <div class="week-grid">${cols}</div>
-    <div class="card"><div class="card-title"><i class="ti ti-clock"></i> Visitas de hoy — ${DIAS[hoyIdx]}</div>${hoyRows}</div>`;
-}
-
-function semana(d,reset){if(reset)semaOffset=0;else semaOffset+=d;renderContent();}
-
-function abrirTrabajoPara(clienteId){
-  poblarSelectClientes("ft-cliente",clienteId);
-  document.getElementById("ft-fecha").value=new Date().toISOString().split("T")[0];
-  document.getElementById("ft-desc").value="";
-  document.getElementById("ft-dur").value="";
-  document.getElementById("ft-estado").value="completado";
-  document.getElementById("ft-mat").value="";
-  openModal("modal-trabajo");
-}
-
-// ─── PAGOS ──────────────────────────────────────────────────────────
-function renderPagos(){
-  const cobrado=pagos.filter(p=>p.estado==="pagado").reduce((a,b)=>a+b.monto,0);
-  const pend=pagos.filter(p=>p.estado==="pendiente").reduce((a,b)=>a+b.monto,0);
-  const venc=pagos.filter(p=>p.estado==="vencido").reduce((a,b)=>a+b.monto,0);
-  const alDia=clientes.filter(c=>c.activo&&!pagos.some(p=>p.clienteId===c.id&&(p.estado==="pendiente"||p.estado==="vencido"))).length;
-
-  const colorMap={pagado:"green",pendiente:"amber",vencido:"red"};
-  const shown=filtroPagos==="todos"?pagos:pagos.filter(p=>p.estado===filtroPagos);
-
-  const rows=shown.map((p,i)=>{
-    const c=clientes.find(x=>x.id===p.clienteId)||{nombre:"?",id:0};
-    const col=p.estado==="pagado"?"var(--green-dark)":p.estado==="vencido"?"var(--red-text)":"var(--amber-text)";
-    return`<div class="row" style="${i===shown.length-1?"border-bottom:none":""}">
-      ${av(c.nombre,c.id)}
-      <div class="info"><div class="name">${c.nombre}</div><div class="sub">${p.concepto} · ${fmtF(p.fecha)} · ${p.metodo}</div></div>
-      ${badge(p.estado==="pagado"?"Pagado":p.estado==="vencido"?"Vencido":"Pendiente",colorMap[p.estado]||"gray")}
-      <div style="font-size:13px;font-weight:500;color:${col}">${fmtP(p.monto)}</div>
-      ${p.estado!=="pagado"?`<button class="btn-sm" onclick="marcarPagado(${p.id})">✓ Cobrado</button>`:""}
-      <button class="btn-sm btn-danger" onclick="eliminarPago(${p.id})">×</button>
-    </div>`;}).join("");
-
-  const tabs=["todos","pendiente","vencido","pagado"].map(f=>`<button class="tab${filtroPagos===f?" active":""}" onclick="setFiltroPagos('${f}')">${f==="todos"?"Todos":f==="pendiente"?"Pendientes":f==="vencido"?"Vencidos":"Pagados"}</button>`).join("");
-
-  return`
-    <div class="page-header">
-      <div class="page-title">Control de pagos</div>
-      <button class="btn-add" onclick="abrirModalPago()"><i class="ti ti-plus"></i> Registrar pago</button>
-    </div>
-    <div class="metrics">
-      <div class="metric"><div class="lbl">Cobrado</div><div class="val" style="color:var(--green-dark)">${fmtP(cobrado)}</div></div>
-      <div class="metric"><div class="lbl">Pendiente</div><div class="val" style="color:var(--amber-text)">${fmtP(pend)}</div></div>
-      <div class="metric"><div class="lbl">Vencido</div><div class="val" style="color:var(--red-text)">${fmtP(venc)}</div></div>
-      <div class="metric"><div class="lbl">Clientes al día</div><div class="val">${alDia} / ${clientes.filter(c=>c.activo).length}</div></div>
-    </div>
-    <div class="tabs-row">${tabs}</div>
-    <div class="card">${rows||'<div style="font-size:12px;color:var(--text2)">No hay registros.</div>'}</div>`;
-}
-
-function setFiltroPagos(f){filtroPagos=f;renderContent();}
-function marcarPagado(id){pagos=pagos.map(p=>p.id===id?{...p,estado:"pagado"}:p);persist();render();}
-function eliminarPago(id){if(confirm("¿Eliminar este registro?"))pagos=pagos.filter(p=>p.id!==id);persist();render();}
-
-function abrirModalPago(){
-  poblarSelectClientes("fp-cliente",0);
-  document.getElementById("fp-monto").value="";
-  document.getElementById("fp-fecha").value=new Date().toISOString().split("T")[0];
-  document.getElementById("fp-estado").value="pendiente";
-  document.getElementById("fp-concepto").value="";
-  openModal("modal-pago");
-}
-
-function guardarPago(){
-  const cId=Number(document.getElementById("fp-cliente").value);
-  const monto=Number(document.getElementById("fp-monto").value);
-  if(!cId||!monto)return;
-  const c=clientes.find(x=>x.id===cId);
-  pagos.push({id:nextId(pagos),clienteId:cId,monto,fecha:document.getElementById("fp-fecha").value,estado:document.getElementById("fp-estado").value,metodo:document.getElementById("fp-metodo").value,concepto:document.getElementById("fp-concepto").value||"Servicio"});
-  persist();closeModal("modal-pago");render();
-}
-
-// ─── TRABAJOS ───────────────────────────────────────────────────────
-function renderTrabajos(){
-  const eMap={completado:["Completado","green"],en_proceso:["En proceso","blue"],presupuestado:["Presupuestado","amber"]};
-  const shown=filtroTrabajo==="todos"?trabajos:trabajos.filter(t=>String(t.clienteId)===filtroTrabajo);
-  const items=shown.map((t,i)=>{
-    const c=clientes.find(x=>x.id===t.clienteId)||{nombre:"?",id:0};
-    const [elbl,ecol]=eMap[t.estado]||[t.estado,"gray"];
-    return`<div class="work-item" style="${i===shown.length-1?"border-bottom:none":""}">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;gap:8px">
-        <div style="font-size:13px;font-weight:500">${t.descripcion}</div>
-        ${badge(elbl,ecol)}
-      </div>
-      <div style="font-size:11px;color:var(--text2);display:flex;gap:10px;flex-wrap:wrap">
-        <span><i class="ti ti-user"></i> ${c.nombre}</span>
-        <span><i class="ti ti-calendar"></i> ${fmtF(t.fecha)}</span>
-        ${t.duracion?`<span><i class="ti ti-clock"></i> ${t.duracion} hs</span>`:""}
-      </div>
-      ${t.materiales?`<div style="font-size:11px;color:var(--text3);margin-top:2px">📦 ${t.materiales}</div>`:""}
-    </div>`;}).join("");
-
-  const filtroOpts=`<select onchange="filtroTrabajo=this.value;renderContent()" style="font-size:12px;font-family:inherit;padding:6px 10px;border-radius:var(--radius);border:0.5px solid var(--border);background:var(--bg);color:var(--text)">
-    <option value="todos">Todos los clientes</option>
-    ${clientes.map(c=>`<option value="${c.id}"${filtroTrabajo===String(c.id)?" selected":""}>${c.nombre}</option>`).join("")}
-  </select>`;
-
-  return`
-    <div class="page-header">
-      <div class="page-title">Trabajos (${trabajos.length})</div>
-      <div style="display:flex;gap:7px">${filtroOpts}<button class="btn-add" onclick="abrirTrabajoPara(0)"><i class="ti ti-plus"></i> Nuevo trabajo</button></div>
-    </div>
-    <div class="card">${items||'<div style="font-size:12px;color:var(--text2)">No hay trabajos registrados.</div>'}</div>`;
-}
-
-function guardarTrabajo(){
-  const cId=Number(document.getElementById("ft-cliente").value);
-  const desc=document.getElementById("ft-desc").value.trim();
-  if(!cId||!desc)return;
-  trabajos.unshift({id:nextId(trabajos),clienteId:cId,fecha:document.getElementById("ft-fecha").value,descripcion:desc,duracion:Number(document.getElementById("ft-dur").value)||0,estado:document.getElementById("ft-estado").value,materiales:document.getElementById("ft-mat").value});
-  persist();closeModal("modal-trabajo");render();
-}
-
-// ─── STOCK ──────────────────────────────────────────────────────────
-function renderStock(){
-  const bajo=stock.filter(s=>s.cantidad<=s.minimo);
-  const totalVal=stock.reduce((a,s)=>a+s.precio*s.cantidad,0);
-
-  const invRows=stock.map((s,i)=>{
-    const prov=proveedores.find(p=>p.id===s.proveedorId);
-    const pct=Math.min(100,Math.round(s.cantidad/(s.minimo*3||1)*100));
-    const col=pct<20?"var(--red)":"pct"<50?"var(--amber)":"var(--green)";
-    const bc=pct<20?"red":pct<50?"amber":"green";
-    return`<div class="row" style="${i===stock.length-1?"border-bottom:none":""}gap:7px;flex-wrap:wrap">
-      <div style="font-size:12.5px;font-weight:500;width:110px;flex-shrink:0">${s.nombre}</div>
-      <div style="font-size:11px;color:var(--text2);width:85px;flex-shrink:0">${s.cantidad} / ${s.minimo*3} ${s.unidad}</div>
-      <div class="stock-bar-wrap"><div class="stock-bar" style="width:${pct}%;background:${pct<20?"var(--red)":pct<50?"var(--amber)":"var(--green)"}"></div></div>
-      ${badge(pct<20?"Bajo":pct<50?"Reponer":"OK",bc)}
-      <div style="font-size:11px;color:var(--text2)">${prov?prov.nombre:""}</div>
-      <div style="display:flex;gap:3px">
-        <button class="btn-sm" onclick="ajustarStock(${s.id},-1)">−1</button>
-        <button class="btn-sm" onclick="ajustarStock(${s.id},1)">+1</button>
-        <button class="btn-sm" onclick="abrirEditStock(${s.id})">Editar</button>
-      </div>
-    </div>`;}).join("");
-
-  const provRows=proveedores.map((p,i)=>{
-    const cnt=stock.filter(s=>s.proveedorId===p.id).length;
-    return`<div class="row" style="${i===proveedores.length-1?"border-bottom:none":""}">
-      ${av(p.nombre,p.id)}
-      <div class="info"><div class="name">${p.nombre}</div><div class="sub">${p.categoria} · ${p.telefono}</div></div>
-      <div style="font-size:11px;color:var(--text2)">${cnt} producto${cnt!==1?"s":""}</div>
-      <button class="btn-sm btn-danger" onclick="eliminarProv(${p.id})">×</button>
-    </div>`;}).join("");
-
-  const tabBtn=(t,l)=>`<button class="tab${filtroStockTab===t?" active":""}" onclick="filtroStockTab='${t}';renderContent()">${l}</button>`;
-
-  return`
-    <div class="page-header">
-      <div class="page-title">Stock y proveedores</div>
-      <button class="btn-add" onclick="filtroStockTab==='inventario'?abrirNuevoStock():abrirNuevoProv()">
-        <i class="ti ti-plus"></i> ${filtroStockTab==="inventario"?"Agregar producto":"Agregar proveedor"}
-      </button>
-    </div>
-    <div class="metrics">
-      <div class="metric"><div class="lbl">Productos</div><div class="val">${stock.length}</div></div>
-      <div class="metric"><div class="lbl">Stock bajo</div><div class="val" style="color:${bajo.length?"var(--red-text)":"var(--text)"}">${bajo.length}</div></div>
-      <div class="metric"><div class="lbl">Proveedores</div><div class="val">${proveedores.length}</div></div>
-      <div class="metric"><div class="lbl">Valor en stock</div><div class="val" style="color:var(--green-dark)">${fmtP(Math.round(totalVal))}</div></div>
-    </div>
-    <div class="tabs-row">${tabBtn("inventario","Inventario")}${tabBtn("proveedores","Proveedores")}</div>
-    ${filtroStockTab==="inventario"?`<div class="card">${invRows||"<div style='font-size:12px;color:var(--text2)'>No hay productos.</div>"}</div>`:
-    `<div class="card">${provRows||"<div style='font-size:12px;color:var(--text2)'>No hay proveedores.</div>"}</div>`}`;
-}
-
-function ajustarStock(id,delta){stock=stock.map(s=>s.id===id?{...s,cantidad:Math.max(0,+(s.cantidad+delta).toFixed(2))}:s);persist();renderContent();}
-function eliminarProv(id){if(confirm("¿Eliminar proveedor?"))proveedores=proveedores.filter(p=>p.id!==id);persist();renderContent();}
-
-function abrirNuevoStock(){
-  editStockId=null;
-  ["fs-nombre","fs-cant","fs-min","fs-precio"].forEach(id=>document.getElementById(id).value="");
-  document.getElementById("fs-unidad").value="kg";
-  poblarSelectProveedores("fs-prov",0);
-  openModal("modal-stock");
-}
-
-function abrirEditStock(id){
-  const s=stock.find(x=>x.id===id);if(!s)return;
-  editStockId=id;
-  document.getElementById("fs-nombre").value=s.nombre;
-  document.getElementById("fs-cant").value=s.cantidad;
-  document.getElementById("fs-min").value=s.minimo;
-  document.getElementById("fs-unidad").value=s.unidad;
-  document.getElementById("fs-precio").value=s.precio;
-  poblarSelectProveedores("fs-prov",s.proveedorId);
-  openModal("modal-stock");
-}
-
-function guardarStock(){
-  const nombre=document.getElementById("fs-nombre").value.trim();if(!nombre)return;
-  const obj={nombre,cantidad:Number(document.getElementById("fs-cant").value)||0,minimo:Number(document.getElementById("fs-min").value)||0,unidad:document.getElementById("fs-unidad").value,precio:Number(document.getElementById("fs-precio").value)||0,proveedorId:Number(document.getElementById("fs-prov").value)||0};
-  if(editStockId)stock=stock.map(s=>s.id===editStockId?{...obj,id:editStockId}:s);
-  else stock.push({...obj,id:nextId(stock)});
-  persist();closeModal("modal-stock");renderContent();
-}
-
-function abrirNuevoProv(){
-  ["fpr-nombre","fpr-tel","fpr-email","fpr-cat"].forEach(id=>document.getElementById(id).value="");
-  openModal("modal-proveedor");
-}
-function guardarProveedor(){
-  const nombre=document.getElementById("fpr-nombre").value.trim();if(!nombre)return;
-  proveedores.push({id:nextId(proveedores),nombre,telefono:document.getElementById("fpr-tel").value,email:document.getElementById("fpr-email").value,categoria:document.getElementById("fpr-cat").value});
-  persist();closeModal("modal-proveedor");renderContent();
-}
-
-// ─── RECORDATORIOS ──────────────────────────────────────────────────
-function renderRecordatorios(){
-  const eMap={enviado:["Enviado","green"],pendiente:["Pendiente","amber"],sin_respuesta:["Sin respuesta","red"],activo:["Activo","blue"]};
-  const tipoIcon={visita:"calendar-event",pago:"coin",stock:"package",otro:"bell"};
-  const pendPag=pagos.filter(p=>p.estado==="pendiente"||p.estado==="vencido");
-
-  const rows=recordatorios.map((r,i)=>{
-    const c=clientes.find(x=>x.id===r.clienteId)||{nombre:"?",id:0};
-    const [elbl,ecol]=eMap[r.estado]||[r.estado,"gray"];
-    const ic=tipoIcon[r.tipo]||"bell";
-    return`<div class="row" style="${i===recordatorios.length-1?"border-bottom:none":""}align-items:flex-start;gap:9px">
-      <div style="width:30px;height:30px;border-radius:var(--radius);background:var(--green-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--green-dark)"><i class="ti ti-${ic}" style="font-size:14px"></i></div>
-      <div style="flex:1">
-        <div style="font-size:12.5px">${r.texto}</div>
-        <div style="font-size:10.5px;color:var(--text2);margin-top:2px">${c.nombre} · ${fmtF(r.fecha)} ${r.hora} · ${r.canal}</div>
-      </div>
-      ${badge(elbl,ecol)}
-      ${r.estado==="pendiente"?`<button class="btn-sm" onclick="marcarRecEnviado(${r.id})">✓ Enviado</button>`:""}
-      <button class="btn-sm btn-danger" onclick="eliminarRec(${r.id})">×</button>
-    </div>`;}).join("");
-
-  const templates=[
-    ["Recordatorio de visita","Hola [nombre], te recuerdo que mañana pasamos a tu jardín. ¡Te esperamos! 🌿"],
-    ["Cobro pendiente","Hola [nombre], te recordamos el pago pendiente de $[monto] por el servicio del [fecha]. ¡Gracias!"],
-    ["Trabajo terminado","Hola [nombre], terminamos el trabajo de hoy en tu jardín. Quedó muy bien 🌱. ¡Cualquier consulta, avisanos!"],
-  ].map(([lbl,txt])=>`<div class="template-card"><div class="template-lbl">${lbl}</div>${txt}</div>`).join("");
-
-  return`
-    <div class="page-header">
-      <div class="page-title">Recordatorios</div>
-      <button class="btn-add" onclick="abrirModalRecordatorio()"><i class="ti ti-plus"></i> Nuevo recordatorio</button>
-    </div>
-    ${pendPag.length?`<div class="alert-bar"><i class="ti ti-alert-triangle"></i> Tenés ${pendPag.length} pago${pendPag.length>1?"s":""} vencido${pendPag.length>1?"s":""}/pendiente${pendPag.length>1?"s":""}. ¿Querés enviar recordatorios?</div>`:""}
-    <div class="card"><div class="card-title"><i class="ti ti-bell"></i> Recordatorios activos</div>${rows||'<div style="font-size:12px;color:var(--text2)">No hay recordatorios.</div>'}</div>
-    <div class="card"><div class="card-title"><i class="ti ti-template"></i> Plantillas de mensaje</div>${templates}</div>`;
-}
-
-function marcarRecEnviado(id){recordatorios=recordatorios.map(r=>r.id===id?{...r,estado:"enviado"}:r);persist();renderContent();}
-function eliminarRec(id){recordatorios=recordatorios.filter(r=>r.id!==id);persist();renderContent();}
-
-function abrirModalRecordatorio(){
-  poblarSelectClientes("fr-cliente",0);
-  document.getElementById("fr-texto").value="";
-  document.getElementById("fr-fecha").value=new Date().toISOString().split("T")[0];
-  document.getElementById("fr-hora").value="08:00";
-  openModal("modal-recordatorio");
-}
-
-function autoTextoRecordatorio(){
-  const tipo=document.getElementById("fr-tipo").value;
-  const cId=Number(document.getElementById("fr-cliente").value);
-  const c=clientes.find(x=>x.id===cId);if(!c)return;
-  const nombre=c.nombre.split(" ")[0];
-  let txt="";
-  if(tipo==="visita")txt=`Hola ${nombre}, te recuerdo que mañana pasamos a tu jardín. ¡Te esperamos! 🌿`;
-  else if(tipo==="pago"){const p=pagos.find(x=>x.clienteId===cId&&(x.estado==="pendiente"||x.estado==="vencido"));txt=`Hola ${nombre}, te recordamos el pago pendiente${p?" de "+fmtP(p.monto):""}. ¡Gracias!`;}
-  else txt=`Hola ${nombre}, te escribimos de Verde Gestión.`;
-  document.getElementById("fr-texto").value=txt;
-}
-
-function guardarRecordatorio(){
-  const cId=Number(document.getElementById("fr-cliente").value);
-  const txt=document.getElementById("fr-texto").value.trim();
-  if(!txt||!cId)return;
-  recordatorios.unshift({id:nextId(recordatorios),tipo:document.getElementById("fr-tipo").value,clienteId:cId,texto:txt,fecha:document.getElementById("fr-fecha").value,hora:document.getElementById("fr-hora").value,canal:document.getElementById("fr-canal").value,estado:document.getElementById("fr-estado").value});
-  persist();closeModal("modal-recordatorio");renderContent();
-}
-
-// ─── HELPERS ────────────────────────────────────────────────────────
-function poblarSelectClientes(selectId,selectedId){
-  const sel=document.getElementById(selectId);if(!sel)return;
-  sel.innerHTML=`<option value="">Seleccionar...</option>`+clientes.filter(c=>c.activo).map(c=>`<option value="${c.id}"${c.id===selectedId?" selected":""}>${c.nombre}</option>`).join("");
-}
-function poblarSelectProveedores(selectId,selectedId){
-  const sel=document.getElementById(selectId);if(!sel)return;
-  sel.innerHTML=`<option value="0">Sin asignar</option>`+proveedores.map(p=>`<option value="${p.id}"${p.id===selectedId?" selected":""}>${p.nombre}</option>`).join("");
-}
-function openModal(id){document.getElementById(id).classList.add("open");}
-function closeModal(id){document.getElementById(id).classList.remove("open");}
-
-// ─── INIT ───────────────────────────────────────────────────────────
-render();
 </script>
+
 </body>
 </html>
